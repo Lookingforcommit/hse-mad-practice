@@ -1,0 +1,35 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp" android:focusableInTouchMode="true">
+        <TextView style="@style/Heading" android:text="Расходы студента" android:textSize="30sp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <Button android:id="@+id/previous" android:layout_width="52dp" android:layout_height="48dp"
+                android:text="‹" android:contentDescription="Предыдущий месяц"/>
+            <TextView android:id="@+id/month" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:gravity="center" android:textSize="19sp"/>
+            <Button android:id="@+id/next" android:layout_width="52dp" android:layout_height="48dp"
+                android:text="›" android:contentDescription="Следующий месяц"/>
+        </LinearLayout>
+        <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#DDEEE4" android:textColor="#153F30" android:padding="16dp" android:textSize="18sp"/>
+        <TextView style="@style/Heading" android:text="Новая трата"/>
+        <EditText android:id="@+id/amount" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Сумма, например 199,50" android:singleLine="true" android:inputType="numberDecimal"
+            android:digits="0123456789,.-"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Валюта" android:labelFor="@id/currency"/>
+        <Spinner android:id="@+id/currency" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Категория" android:labelFor="@id/category"/>
+        <Spinner android:id="@+id/category" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <Button android:id="@+id/editCategories" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Изменить категории"/>
+        <Button android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/comment" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Комментарий (необязательно)" android:inputType="textCapSentences|textMultiLine" android:maxLines="4"/>
+        <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:backgroundTint="#19684E" android:textColor="#FFFFFF" android:text="Сохранить"/>
+        <TextView style="@style/Heading" android:text="Операции за месяц"/>
+        <LinearLayout android:id="@+id/history" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+</ScrollView>
