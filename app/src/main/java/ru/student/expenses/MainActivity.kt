@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.database.sqlite.SQLiteConstraintException
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import android.widget.*
 import java.time.LocalDate
@@ -38,6 +39,8 @@ class MainActivity : Activity() {
         }
         date = state?.getString("date")?.let(LocalDate::parse) ?: LocalDate.now()
         month = state?.getString("month")?.let(YearMonth::parse) ?: YearMonth.now()
+        // Keep pasted text intact so validation can reject malformed amounts.
+        amount.setRawInputType(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED)
         showDate()
         findViewById<Button>(R.id.date).setOnClickListener {
             DatePickerDialog(this, { _, year, m, day ->
@@ -85,11 +88,12 @@ class MainActivity : Activity() {
         super.onDestroy()
     }
 
-    private fun <T> runDb(operation: () -> T, success: (T) -> Unit) {
+    private fun <T> runDb(operation: () -> T, finished: () -> Unit = {}, success: (T) -> Unit) {
         worker.execute {
             val result = runCatching(operation)
             runOnUiThread {
                 if (isDestroyed || isFinishing) return@runOnUiThread
+                finished()
                 result.onSuccess(success).onFailure { error ->
                     val message = if (error is SQLiteConstraintException) "Проверьте данные. Такое название уже может существовать."
                         else "Не удалось открыть или сохранить данные. Проверьте свободное место."
@@ -137,10 +141,7 @@ class MainActivity : Activity() {
         val note = comment.text.toString()
         val save = findViewById<Button>(R.id.save)
         save.isEnabled = false
-        runDb({
-            try { db.add(savedDate, minor, code, selected.id, note) }
-            finally { runOnUiThread { save.isEnabled = true } }
-        }) {
+        runDb({ db.add(savedDate, minor, code, selected.id, note) }, { save.isEnabled = true }) {
             amount.text.clear()
             comment.text.clear()
             month = YearMonth.from(savedDate)

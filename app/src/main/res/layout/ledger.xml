@@ -17,8 +17,7 @@
             android:background="#DDEEE4" android:textColor="#153F30" android:padding="16dp" android:textSize="18sp"/>
         <TextView style="@style/Heading" android:text="Новая трата"/>
         <EditText android:id="@+id/amount" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:hint="Сумма, например 199,50" android:singleLine="true" android:inputType="numberDecimal"
-            android:digits="0123456789,.-"/>
+            android:hint="Сумма, например 199,50" android:singleLine="true" android:inputType="text"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Валюта" android:labelFor="@id/currency"/>
         <Spinner android:id="@+id/currency" android:layout_width="match_parent" android:layout_height="48dp"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Категория" android:labelFor="@id/category"/>
