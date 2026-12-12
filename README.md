@@ -4,7 +4,15 @@
 
 ## Запуск
 
-Нужны JDK 17 или 21, Android SDK Platform 36 и Build Tools 36.0.0. Сборка также проверена с JDK 25. Откройте чистую копию репозитория в Android Studio с поддержкой AGP 9.0.1, выберите устройство с API 26+ и запустите модуль `app`. Для командной строки задайте `ANDROID_HOME` или укажите путь к SDK как `sdk.dir` в `local.properties`. Версия Gradle 9.1.0 зафиксирована в Gradle Wrapper.
+Нужны JDK 17 или 21, Android SDK Platform 36 и Build Tools 36.0.0. Сборка также проверена с JDK 25. Откройте чистую копию репозитория в Android Studio с поддержкой AGP 9.0.1. Для командной строки задайте `ANDROID_HOME` или укажите путь к SDK как `sdk.dir` в `local.properties`. Версия Gradle 9.1.0 зафиксирована в Gradle Wrapper.
+
+### Запуск эмулятора Android
+
+1. В Android Studio откройте **View → Tool Windows → Device Manager**. [Справка Android Studio](https://developer.android.com/studio/run/managing-avds).
+2. Если список пуст, нажмите **+ → Create Virtual Device**, выберите **Pixel 6** и загрузите образ **Android 15 (API 35)**. На Mac с Apple Silicon выберите образ **ARM64**.
+3. Нажмите **▶** рядом с виртуальным устройством и дождитесь главного экрана Android. Команда `adb devices` должна показать строку вида `emulator-5554 device`.
+
+Чтобы запустить приложение, выберите эмулятор в Android Studio и нажмите **Run** для модуля `app`. Для запуска из терминала выполните команды из корня репозитория.
 
 ```sh
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
